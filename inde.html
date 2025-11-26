@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Team Cards — Slide-in Overlay</title>
+
+<!-- FontAwesome (icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+/* container */
+.team-section { padding: 60px 20px; background:#f7f7f7; font-family: Inter, system-ui, sans-serif; }
+.container { max-width:1100px; margin:0 auto; }
+
+/* grid */
+.team-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:20px; }
+
+/* card */
+.team-card {
+  position: relative;
+  overflow: hidden;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(0,0,0,0.08);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.team-card:hover { transform: translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,0.12); }
+
+/* image */
+.team-card img {
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  display:block;
+  transition: transform .45s ease;
+}
+.team-card:hover img { transform: scale(1.06); }
+
+/* overlay that slides in from right */
+.team-overlay{
+  position:absolute;
+  top:0;
+  right:0;
+  height:100%;
+  width:100%;
+  /* start off-screen to the right */
+  transform: translateX(100%);
+  background: linear-gradient(180deg, rgba(13,110,253,0.92) 0%, rgba(8,82,195,0.92) 100%);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  padding:20px;
+  transition: transform .45s cubic-bezier(.2,.9,.2,1);
+}
+
+/* slide in on hover */
+.team-card:hover .team-overlay{
+  transform: translateX(0);
+}
+
+/* overlay content */
+.team-overlay h3 {
+  margin:0;
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:0.2px;
+  text-align:center;
+}
+.team-overlay p {
+  margin:0;
+  color: rgba(255,255,255,0.9);
+  font-weight:600;
+}
+
+/* social icons inside overlay */
+.team-overlay .socials {
+  display:flex;
+  gap:10px;
+  margin-top:8px;
+}
+.team-overlay .socials a {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background: rgba(255,255,255,0.12);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:16px;
+  transition: background .25s ease, transform .2s ease;
+}
+.team-overlay .socials a:hover {
+  background:#fff;
+  color: #0b5ed7;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(11,94,215,0.18);
+}
+
+/* small info box below image (optional) */
+.team-info {
+  padding:16px;
+  text-align:center;
+}
+.team-info h4 { margin:4px 0 2px; font-size:18px; }
+.team-info p { margin:0; color:#0b5ed7; font-weight:600; }
+
+/* responsive tweaks */
+@media (max-width:520px){
+  .team-overlay h3 { font-size:18px; }
+  .team-card img { height:260px; }
+}
+</style>
+</head>
+<body>
+
+<div class="team-section">
+  <div class="container">
+
+    <div class="team-grid">
+
+      <!-- Card 1 -->
+      <div class="team-card">
+        <img src="img/team-1.jpg" alt="Doris Jordan">
+        <!-- overlay slides in from right -->
+        <div class="team-overlay">
+          <h3>Doris Jordan</h3>
+          <p>Landscape Designer</p>
+          <div class="socials">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- visible info under image (optional) -->
+        <div class="team-info">
+          <h4>Doris Jordan</h4>
+          <p>Landscape Designer</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="team-card">
+        <img src="img/team-2.jpg" alt="Johnny Ramirez">
+        <div class="team-overlay">
+          <h3>Johnny Ramirez</h3>
+          <p>Garden Designer</p>
+          <div class="socials">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="team-info">
+          <h4>Johnny Ramirez</h4>
+          <p>Garden Designer</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="team-card">
+        <img src="img/team-3.jpg" alt="Diana Wagner">
+        <div class="team-overlay">
+          <h3>Diana Wagner</h3>
+          <p>Senior Gardener</p>
+          <div class="socials">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="team-info">
+          <h4>Diana Wagner</h4>
+          <p>Senior Gardener</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
